@@ -43,4 +43,4 @@ PY
 export NATIVE_MODEL="$GPTOSS_LOCAL_PARENT/model"
 export NATIVE_ARCHIVE_STAGE_REPORT="$PWD/runtime/native/gptoss-archive-stage-${SLURM_JOB_ID}.json"
 python scripts/native_model_archive.py unpack --source "$GPTOSS_ARCHIVE" --output "$NATIVE_MODEL" > "$NATIVE_ARCHIVE_STAGE_REPORT"
-exec bash scripts/ice_serve_gptoss.sbatch
+exec bash scripts/slurm/ice_serve_gptoss.sbatch

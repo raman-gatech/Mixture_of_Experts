@@ -25,6 +25,6 @@ snapshot=Path(frozen['source_snapshot']['path'])
 assert sha256(snapshot)==frozen['source_snapshot']['sha256']
 report=dict(release='external-v1',weights=actual,verified_weight_files=len(actual),
     source_snapshot=frozen['source_snapshot'],files_moved=False,files_overwritten=False,
-    production_accepted=False,restart_checkout=str(root),restart='scripts/ice_serve_safety_preview.sbatch')
+    production_accepted=False,restart_checkout=str(root),restart='scripts/slurm/ice_serve_safety_preview.sbatch')
 Path('audit/releases/external-v1-ice.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(dict(external_release_verified=True,weights=len(actual))),flush=True)

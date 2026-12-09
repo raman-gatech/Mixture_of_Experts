@@ -20,10 +20,10 @@ mkdir -p "$RECOVERY_ROOT"
 if [[ "$RECOVERY_PHASE" == parent ]]; then
     unset DEV_PILOT_OUTPUT DEV_UNMERGED DEV_SMOKE_REPORT
     export DEV_SMOKE=1 DEV_OUTPUT="$RECOVERY_ROOT/smoke" DEV_LOG_TAG=smoke
-    bash scripts/ice_gptoss_development.sbatch
+    bash scripts/slurm/ice_gptoss_development.sbatch
     export DEV_SMOKE=0 DEV_SMOKE_REPORT="$RECOVERY_ROOT/smoke"
     export DEV_OUTPUT="$RECOVERY_ROOT/stage2-factorial" DEV_LOG_TAG=stage2-factorial
-    exec bash scripts/ice_gptoss_development.sbatch
+    exec bash scripts/slurm/ice_gptoss_development.sbatch
 elif [[ "$RECOVERY_PHASE" == candidates ]]; then
     : "${EXPERT_ONLY_OUTPUT:?Completed expert-only pilot required}"
     : "${JOINT_OUTPUT:?Completed joint-gate pilot required}"
@@ -45,7 +45,7 @@ PY
         fi
         # Keep independent candidate diagnostics even if an export gate fails.
         RECOVERY_COMPONENT_RC=0
-        bash scripts/ice_gptoss_development.sbatch || RECOVERY_COMPONENT_RC=$?
+        bash scripts/slurm/ice_gptoss_development.sbatch || RECOVERY_COMPONENT_RC=$?
         printf 'Recovery component %s exit %s\n' "$RECOVERY_COMPONENT" "$RECOVERY_COMPONENT_RC"
         export RECOVERY_COMPONENT RECOVERY_COMPONENT_RC
         "$PWD/.native-train/bin/python" - <<'PY'

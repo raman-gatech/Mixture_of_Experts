@@ -38,7 +38,7 @@ def main():
                      zstd_version=subprocess.check_output(['zstd', '--version'], text=True).strip(),
                      source_sha256={name: digest(name) for name in [
                          'scripts/export_gptoss.py', 'scripts/export_gptoss_archived.py',
-                         'scripts/native_model_archive.py', 'scripts/ice_export_gptoss_archived.sbatch',
+                         'scripts/native_model_archive.py', 'scripts/slurm/ice_export_gptoss_archived.sbatch',
                          'src/moe_router/native_export.py', 'src/moe_router/gptoss_format.py']},
                      training_status_sha256=digest(args.run / 'training-status.json'),
                      training_provenance_sha256=digest(args.run / 'provenance.json'),

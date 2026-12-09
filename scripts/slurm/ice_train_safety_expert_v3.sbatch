@@ -11,7 +11,7 @@
 set -euo pipefail
 export PYTHONPATH="$PWD/src"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false TORCHDYNAMO_DISABLE=1
-.venv/bin/python scripts/record_training_launch.py --recipe scripts/ice_train_safety_expert_v3.sbatch \
+.venv/bin/python scripts/record_training_launch.py --recipe scripts/slurm/ice_train_safety_expert_v3.sbatch \
   --data data/safety/prepared/v2 --model artifacts/base --adapter artifacts/safety_expert
 .venv/bin/python training/train_expert.py \
   --base artifacts/base --base-identity unsloth/meta-llama-3.1-8b-instruct-bnb-4bit \

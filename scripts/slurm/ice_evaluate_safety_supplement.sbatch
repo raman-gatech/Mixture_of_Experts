@@ -16,7 +16,7 @@ export NATIVE_RELEASE=native-base-qualification NATIVE_CONCURRENCY=4
 export NATIVE_EVAL_PROFILE=native-base NATIVE_EVAL_SUITE=data/evaluation/native-v1-safety-supplement
 export NATIVE_EVAL_OUTPUT=outputs/internal/evaluation/native-base-safety-supplement
 # This subprocess owns and stops its native children before the external load.
-bash scripts/ice_serve_native.sbatch
+bash scripts/slurm/ice_serve_native.sbatch
 export MOE_MODEL_ROOT=/path/to/ice-home/scratch/moe_router_app/runtime/releases/safety-preview-v3
 export MOE_ROUTER_DIR="$MOE_MODEL_ROOT/router" MOE_BASE_DIR="$MOE_MODEL_ROOT/base"
 export MOE_ACTIVE_PROFILE=external-v1 MOE_ALLOW_SAFETY_CANDIDATE=1

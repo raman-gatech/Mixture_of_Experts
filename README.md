@@ -102,7 +102,7 @@ src/internal_moe/    small reference MoE experiment
 web/                same-origin browser interface
 training/           dataset preparation, training, checkpoint/resume
 evaluation/         evaluation, export and operational verification
-scripts/            packaging, CPU demo, model and cluster utilities
+scripts/            packaging, CPU demo, model utilities, and slurm/ job templates
 configs/            model manifests and experiment configuration
 tests/              CPU tests and optional framework/data-dependent checks
 docs/               public reports, system card and runbooks

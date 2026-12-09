@@ -290,7 +290,7 @@ def main():
     parser.add_argument('--qualification-report',type=Path,required=True)
     parser.add_argument('--ledger',type=Path,required=True)
     parser.add_argument('--config',type=Path,default=Path('configs/internal/gptoss-experts-v2.json'))
-    parser.add_argument('--template',type=Path,default=Path('scripts/ice_train_gptoss_experts.sbatch'))
+    parser.add_argument('--template',type=Path,default=Path('scripts/slurm/ice_train_gptoss_experts.sbatch'))
     parser.add_argument('--output-root',type=Path,default=Path('outputs/internal/native/gptoss'))
     parser.add_argument('--home-output-root',type=Path,
         help='Use only /home/hice1/$USER/moe-stage3-runs with separate authoritative NFS quota checks')

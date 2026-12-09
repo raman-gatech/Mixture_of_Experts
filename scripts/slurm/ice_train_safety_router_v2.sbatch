@@ -11,7 +11,7 @@
 set -euo pipefail
 export PYTHONPATH="$PWD/src"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false TORCHDYNAMO_DISABLE=1
-.venv/bin/python scripts/record_training_launch.py --recipe scripts/ice_train_safety_router_v2.sbatch \
+.venv/bin/python scripts/record_training_launch.py --recipe scripts/slurm/ice_train_safety_router_v2.sbatch \
   --data data/safety/prepared/v2 --model artifacts/router-safety-v1
 .venv/bin/python training/train_safety_router.py \
   --data data/safety/prepared/v2 --model artifacts/router-safety-v1 \

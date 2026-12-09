@@ -49,7 +49,7 @@ def main():
     if len(jobs) > 1:
         raise RuntimeError('Multiple research previews exist; inspect squeue before choosing one')
     job_id = jobs[0].split('|')[0] if jobs else remote(
-        'cd ~/scratch/moe_router_app && sbatch --parsable scripts/ice_serve_safety_preview.sbatch').split(';')[0]
+        'cd ~/scratch/moe_router_app && sbatch --parsable scripts/slurm/ice_serve_safety_preview.sbatch').split(';')[0]
     if not job_id.isdigit():
         raise RuntimeError('ICE did not return a numeric preview job ID')
     print(f'ICE research preview job: {job_id}', flush=True)

@@ -24,4 +24,4 @@ fi
 export NATIVE_EVAL_OUTPUT="${NATIVE_EVAL_OUTPUT:-$PWD/outputs/internal/evaluation/gptoss-v1/native-internal-v1-fixed-suite}"
 export NATIVE_SUPPLEMENT_OUTPUT="${NATIVE_SUPPLEMENT_OUTPUT:-$PWD/outputs/internal/evaluation/gptoss-v1/native-internal-v1-safety-supplement}"
 # Execute within this allocation; this does not request another Slurm job.
-exec bash scripts/ice_serve_native.sbatch
+exec bash scripts/slurm/ice_serve_native.sbatch
