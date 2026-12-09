@@ -1,2 +1,6 @@
-reports/** linguist-generated=true
-docs/** linguist-documentation=true
+reports/* linguist-generated=true
+reports/*/* linguist-generated=true
+reports/*/*/* linguist-generated=true
+COMPREHENSIVE_PROJECT_REPORT.html linguist-generated=true
+docs/* linguist-documentation=true
+docs/*/* linguist-documentation=true
